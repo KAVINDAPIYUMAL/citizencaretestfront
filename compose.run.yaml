@@ -1,0 +1,19 @@
+name: citizen-care-local
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: CitizenCareDb
+      POSTGRES_USER: citizen_care
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run bash run.sh to generate local settings}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U citizen_care -d CitizenCareDb"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  postgres_data:
