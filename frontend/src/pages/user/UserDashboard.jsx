@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axiosInstance';
 import DashboardLayout from '../../components/DashboardLayout';
+import { StatusLabel } from '../../components/RequestStatus';
 
 export default function UserDashboard() {
   const [activeTab, setActiveTab] = useState('requests');
@@ -75,15 +76,15 @@ export default function UserDashboard() {
             <span className="stat-value">{stats.totalRequests}</span>
           </div>
           <div className="stat-card stat-pending">
-            <span className="stat-label">Pending</span>
+            <span className="stat-label"><StatusLabel status="Pending" /></span>
             <span className="stat-value">{stats.pendingRequests}</span>
           </div>
           <div className="stat-card stat-progress">
-            <span className="stat-label">In Progress</span>
+            <span className="stat-label"><StatusLabel status="InProgress" /></span>
             <span className="stat-value">{stats.inProgressRequests}</span>
           </div>
           <div className="stat-card stat-resolved">
-            <span className="stat-label">Resolved</span>
+            <span className="stat-label"><StatusLabel status="Resolved" /></span>
             <span className="stat-value">{stats.resolvedRequests}</span>
           </div>
         </section>
@@ -165,7 +166,7 @@ export default function UserDashboard() {
                       <td className="desc-cell">{req.description}</td>
                       <td>
                         <span className={`badge badge-${req.status.toLowerCase()}`}>
-                          {req.status}
+                          <StatusLabel status={req.status} />
                         </span>
                       </td>
                       <td>{new Date(req.createdAt).toLocaleDateString()}</td>

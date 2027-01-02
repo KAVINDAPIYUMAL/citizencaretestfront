@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axiosInstance';
 import DashboardLayout from '../../components/DashboardLayout';
+import { requestStatuses, statusLabel } from '../../components/requestStatuses';
+import { StatusLabel, StatusPicker } from '../../components/RequestStatus';
 
 export default function AdminDashboard() {
 
@@ -55,7 +57,7 @@ export default function AdminDashboard() {
     setSuccessMsg('');
     try {
       await api.put(`/admin/requests/${requestId}/status`, { status: newStatus });
-      setSuccessMsg(`Request #${requestId} status updated to ${newStatus}.`);
+      setSuccessMsg(`Request #${requestId} status updated to ${statusLabel(newStatus)}.`);
       await fetchDashboardData(statusFilter);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to update status.');
@@ -122,15 +124,15 @@ export default function AdminDashboard() {
             <span className="stat-value">{stats.totalRequests}</span>
           </div>
           <div className="stat-card stat-pending">
-            <span className="stat-label">Pending</span>
+            <span className="stat-label"><StatusLabel status="Pending" /></span>
             <span className="stat-value">{stats.pendingRequests}</span>
           </div>
           <div className="stat-card stat-progress">
-            <span className="stat-label">In Progress</span>
+            <span className="stat-label"><StatusLabel status="InProgress" /></span>
             <span className="stat-value">{stats.inProgressRequests}</span>
           </div>
           <div className="stat-card stat-resolved">
-            <span className="stat-label">Resolved</span>
+            <span className="stat-label"><StatusLabel status="Resolved" /></span>
             <span className="stat-value">{stats.resolvedRequests}</span>
           </div>
         </section>
@@ -151,9 +153,7 @@ export default function AdminDashboard() {
                 className="select-input"
               >
                 <option value="All">All</option>
-                <option value="Pending">Pending</option>
-                <option value="InProgress">In Progress</option>
-                <option value="Resolved">Resolved</option>
+                {requestStatuses.map((status) => <option key={status} value={status}>{statusLabel(status)}</option>)}
               </select>
             </div>
           </div>
@@ -186,21 +186,9 @@ export default function AdminDashboard() {
                       </td>
                       <td>{new Date(req.createdAt).toLocaleDateString()}</td>
                       <td>
-                        <span className={`badge badge-${req.status.toLowerCase()}`}>
-                          {req.status}
-                        </span>
+                        <StatusPicker status={req.status} requestId={req.id} onChange={(status) => handleStatusChange(req.id, status)} />
                       </td>
                       <td className="actions-cell">
-                        <select
-                          value={req.status}
-                          onChange={(e) => handleStatusChange(req.id, e.target.value)}
-                          className="select-input"
-                          aria-label={`Status for request ${req.id}`}
-                        >
-                          <option value="Pending">Pending</option>
-                          <option value="InProgress">InProgress</option>
-                          <option value="Resolved">Resolved</option>
-                        </select>
                         <button
                           onClick={() => handleDeleteRequest(req.id)}
                           className="btn-danger-sm"

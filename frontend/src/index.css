@@ -707,6 +707,135 @@ body {
   color: #166534;
 }
 
+.status-select {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.status-select:hover {
+  border-color: currentColor;
+}
+
+.request-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.request-status-label svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.hourglass-upper {
+  transform-origin: 12px 10.75px;
+  animation: hourglass-drain 12s infinite;
+}
+
+.hourglass-lower {
+  transform-origin: 12px 21.25px;
+  animation: hourglass-fill 12s linear infinite;
+}
+
+@keyframes hourglass-drain {
+  0% { transform: scale(1); animation-timing-function: ease-in; }
+  83.333333%, 91.666667% { transform: scale(0); animation-timing-function: linear; }
+  100% { transform: scale(1); }
+}
+
+@keyframes hourglass-fill {
+  0% { transform: scaleY(0); }
+  83.333333%, 91.666667% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+
+.speedometer-rotation,
+.speedometer-needle {
+  transform-origin: 12px 12px;
+}
+
+.speedometer-rotation {
+  animation: speedometer-step 12s steps(12, end) 1s infinite backwards;
+}
+
+.speedometer-needle {
+  animation: speedometer-settle 1s 1s infinite backwards;
+}
+
+@keyframes speedometer-step {
+  from { transform: rotate(30deg); }
+  to { transform: rotate(390deg); }
+}
+
+@keyframes speedometer-settle {
+  0% { transform: rotate(-30deg); animation-timing-function: ease-out; }
+  12% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
+  24%, 100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hourglass-upper, .hourglass-lower, .speedometer-rotation, .speedometer-needle {
+    animation: none;
+  }
+}
+
+.status-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.status-chevron {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.status-select[aria-expanded="true"] .status-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-chevron {
+    transition: none;
+  }
+}
+
+.status-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 4px 16px #0f172a26;
+}
+
+.status-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.status-menu button:hover,
+.status-menu button:focus-visible,
+.status-menu button[aria-current="true"] {
+  background: #e2e8f0;
+}
+
 .empty-text {
   color: #64748b;
   padding: 1rem 0;
